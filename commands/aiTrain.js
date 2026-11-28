@@ -12,24 +12,16 @@ const monitoringIntervals = new Map();
 
 // List of AI providers
 const AI_PROVIDERS = [
-  'inclusionai/ling-3.0-flash-sante:free',
-  'inclusionai/ling-3.0-flash-fin:free',
-  'dots-studio/dots-3-note-preview:free',
-  'liquid/lfm-2.5-2.6b:free',
+  'baidu/ernie-5.5-flash-preview:free',
+  'liquid/lfm-3-1.7b:free',
+  'particle-ai/particle-1:free',
+  'recursive/flint-v1.0:free',
+  'nvidia/nemotron-3.5-super-vl:free',
   'nvidia/nemotron-3.5-lightning:free',
-  'thinkingmachines/inkling-small:free',
-  'poolside/laguna-s-2.1:free',
-  'thinkingmachines/inkling:free',
-  'poolside/laguna-xs-2.1:free',
-  'cohere/north-mini-code:free',
-  'nvidia/nemotron-3.5-content-safety:free',
   'nvidia/nemotron-3-ultra-550b-a55b:free',
-  'minimax/minimax-m3:free',
   'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
   'google/gemma-4-26b-a4b-it:free',
-  'google/gemma-4-31b-it:free',
-  'minimax/minimax-m2.7:free',
-  'nvidia/nemotron-3-super-120b-a12b:free'
+  'google/gemma-4-31b-it:free'
 ];
 
 /**
@@ -128,7 +120,7 @@ async function generateStructuredContent(productName, userInput) {
     const response = await axios.post(
       'https://openrouter.ai/api/v1/chat/completions',
       {
-        model: 'inclusionai/ling-3.0-flash-fin:free',
+        model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
         messages: [
           {
             role: 'system',
